@@ -566,7 +566,7 @@ footer{background:#0F4459;color:#BFE3EE;padding:30px clamp(20px,4vw,32px);font-s
   </div>
 
   <figure class="photo">
-    <img src="https://cdn.jsdelivr.net/gh/y77q/yongqi-portfolio@main/assets/photo.jpg" alt="雍齐" onerror="this.onerror=null;this.src='assets/photo.jpg'">
+    <img src="assets/photo.jpg" alt="雍齐">
   </figure>
 
   <button class="hot hot-sun" data-open="p-edu">
@@ -1027,7 +1027,7 @@ footer{background:#0F4459;color:#BFE3EE;padding:30px clamp(20px,4vw,32px);font-s
 <script>
 (function(){
   "use strict";
-  /* ---- 贝壳截图灯箱：单图居中显示，多图一次性展开 ---- */
+  /* ---- 贝壳截图灯箱：单图居中，多图一次性展开 ---- */
   var MIYU_CAPS = [];
   for(var mi=1; mi<=12; mi++){ MIYU_CAPS.push("线下活动策划案 · 第 " + mi + " 页"); }
   var G = {
@@ -1037,7 +1037,6 @@ footer{background:#0F4459;color:#BFE3EE;padding:30px clamp(20px,4vw,32px);font-s
     jineng:  {imgs:["assets/gallery/05-skill-apps.jpg"], caps:["我的常用技能 App 一览"]},
     miyu:    {imgs:["assets/gallery/06-case-01.jpg","assets/gallery/07-case-02.jpg","assets/gallery/08-case-03.jpg","assets/gallery/09-case-04.jpg","assets/gallery/10-case-05.jpg","assets/gallery/11-case-06.jpg","assets/gallery/12-case-07.jpg","assets/gallery/13-case-08.jpg","assets/gallery/14-case-09.jpg","assets/gallery/15-case-10.jpg","assets/gallery/16-case-11.jpg","assets/gallery/17-case-12.jpg"], caps:MIYU_CAPS}
   };
-  var CDN = "https://cdn.jsdelivr.net/gh/y77q/yongqi-portfolio@main/";
   var box = document.getElementById("galleryBox");
   var head = document.getElementById("galleryHead");
   var body = document.getElementById("galleryBody");
@@ -1047,11 +1046,11 @@ footer{background:#0F4459;color:#BFE3EE;padding:30px clamp(20px,4vw,32px);font-s
     head.textContent = cur.imgs.length > 1 ? "共 " + cur.imgs.length + " 张 · 下滑查看" : "";
     var h = "";
     if(cur.imgs.length === 1){
-      h = '<div class="gallery-stage"><img src="' + CDN + cur.imgs[0] + '" alt="' + esc(cur.caps[0]) + '" onerror="this.onerror=null;this.src=''+cur.imgs[0]+''"></div><span class="gallery-cap">' + esc(cur.caps[0]) + '</span>';
+      h = '<div class="gallery-stage"><img src="' + cur.imgs[0] + '" alt="' + esc(cur.caps[0]) + '"></div><span class="gallery-cap">' + esc(cur.caps[0]) + '</span>';
     } else {
       h = '<div class="gallery-stack">';
       for(var i = 0; i < cur.imgs.length; i++){
-        h += '<figure><img src="' + CDN + cur.imgs[i] + '" alt="' + esc(cur.caps[i]) + '" loading="lazy" onerror="this.onerror=null;this.src=''+cur.imgs[i]+''"><figcaption>' + esc(cur.caps[i]) + '</figcaption></figure>';
+        h += '<figure><img src="' + cur.imgs[i] + '" alt="' + esc(cur.caps[i]) + '" loading="lazy"><figcaption>' + esc(cur.caps[i]) + '</figcaption></figure>';
       }
       h += '</div>';
     }
@@ -1075,6 +1074,18 @@ footer{background:#0F4459;color:#BFE3EE;padding:30px clamp(20px,4vw,32px);font-s
   document.addEventListener("keydown", function(e){
     if(!box.classList.contains("open")) return;
     if(e.key === "Escape"){ closeGallery(); }
+  });
+  /* ---- 后台预加载：页面加载完后再悄悄把截图拉进缓存，点击时秒开 ---- */
+  window.addEventListener("load", function(){
+    var queue = [];
+    for(var k in G){ for(var i = 0; i < G[k].imgs.length; i++){ queue.push(G[k].imgs[i]); } }
+    var n = 0;
+    (function next(){
+      if(n >= queue.length) return;
+      var im = new Image();
+      im.onload = im.onerror = function(){ n++; setTimeout(next, 200); };
+      im.src = queue[n];
+    })();
   });
 })();
 </script>
