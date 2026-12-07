@@ -560,13 +560,13 @@ footer{background:#0F4459;color:#BFE3EE;padding:30px clamp(20px,4vw,32px);font-s
     <span class="k">SUMMER PORTFOLIO · 2026</span>
     <h1>雍齐</h1>
     <div class="sub">
-      <span>业务运营</span><s></s><span>商家运营</span><s></s><span>行业策略运营</span><s></s><span>产品</span>
+      <span>运营</span><s></s><span>产品</span>
     </div>
     <span class="tip">点一下太阳、海浪、棕榈树 ↓</span>
   </div>
 
   <figure class="photo">
-    <img src="assets/photo.jpg" alt="雍齐">
+    <img src="https://cdn.jsdelivr.net/gh/y77q/yongqi-portfolio@main/assets/photo.jpg" alt="雍齐" onerror="this.onerror=null;this.src='assets/photo.jpg'">
   </figure>
 
   <button class="hot hot-sun" data-open="p-edu">
@@ -1037,6 +1037,7 @@ footer{background:#0F4459;color:#BFE3EE;padding:30px clamp(20px,4vw,32px);font-s
     jineng:  {imgs:["assets/gallery/05-skill-apps.jpg"], caps:["我的常用技能 App 一览"]},
     miyu:    {imgs:["assets/gallery/06-case-01.jpg","assets/gallery/07-case-02.jpg","assets/gallery/08-case-03.jpg","assets/gallery/09-case-04.jpg","assets/gallery/10-case-05.jpg","assets/gallery/11-case-06.jpg","assets/gallery/12-case-07.jpg","assets/gallery/13-case-08.jpg","assets/gallery/14-case-09.jpg","assets/gallery/15-case-10.jpg","assets/gallery/16-case-11.jpg","assets/gallery/17-case-12.jpg"], caps:MIYU_CAPS}
   };
+  var CDN = "https://cdn.jsdelivr.net/gh/y77q/yongqi-portfolio@main/";
   var box = document.getElementById("galleryBox");
   var head = document.getElementById("galleryHead");
   var body = document.getElementById("galleryBody");
@@ -1046,11 +1047,11 @@ footer{background:#0F4459;color:#BFE3EE;padding:30px clamp(20px,4vw,32px);font-s
     head.textContent = cur.imgs.length > 1 ? "共 " + cur.imgs.length + " 张 · 下滑查看" : "";
     var h = "";
     if(cur.imgs.length === 1){
-      h = '<div class="gallery-stage"><img src="' + cur.imgs[0] + '" alt="' + esc(cur.caps[0]) + '"></div><span class="gallery-cap">' + esc(cur.caps[0]) + '</span>';
+      h = '<div class="gallery-stage"><img src="' + CDN + cur.imgs[0] + '" alt="' + esc(cur.caps[0]) + '" onerror="this.onerror=null;this.src=''+cur.imgs[0]+''"></div><span class="gallery-cap">' + esc(cur.caps[0]) + '</span>';
     } else {
       h = '<div class="gallery-stack">';
       for(var i = 0; i < cur.imgs.length; i++){
-        h += '<figure><img src="' + cur.imgs[i] + '" alt="' + esc(cur.caps[i]) + '" loading="lazy"><figcaption>' + esc(cur.caps[i]) + '</figcaption></figure>';
+        h += '<figure><img src="' + CDN + cur.imgs[i] + '" alt="' + esc(cur.caps[i]) + '" loading="lazy" onerror="this.onerror=null;this.src=''+cur.imgs[i]+''"><figcaption>' + esc(cur.caps[i]) + '</figcaption></figure>';
       }
       h += '</div>';
     }
