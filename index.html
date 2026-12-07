@@ -566,7 +566,7 @@ footer{background:#0F4459;color:#BFE3EE;padding:30px clamp(20px,4vw,32px);font-s
   </div>
 
   <figure class="photo">
-    <img src="assets/photo.jpg" alt="雍齐">
+    <img src="https://cdn.jsdelivr.net/gh/y77q/yongqi-portfolio@main/assets/photo.jpg" alt="雍齐" onerror="this.onerror=null;this.src='assets/photo.jpg'">
   </figure>
 
   <button class="hot hot-sun" data-open="p-edu">
@@ -1027,7 +1027,13 @@ footer{background:#0F4459;color:#BFE3EE;padding:30px clamp(20px,4vw,32px);font-s
 <script>
 (function(){
   "use strict";
-  /* ---- 贝壳截图灯箱：单图居中，多图一次性展开 ---- */
+  /* ---- 贝壳截图灯箱：多CDN自动切换，图片秒开 ---- */
+  var CDNS = [
+    "https://cdn.jsdelivr.net/gh/y77q/yongqi-portfolio@main/",
+    "https://fastly.jsdelivr.net/gh/y77q/yongqi-portfolio@main/",
+    "https://gcore.jsdelivr.net/gh/y77q/yongqi-portfolio@main/"
+  ];
+  var LOCAL = "";
   var MIYU_CAPS = [];
   for(var mi=1; mi<=12; mi++){ MIYU_CAPS.push("线下活动策划案 · 第 " + mi + " 页"); }
   var G = {
@@ -1041,20 +1047,51 @@ footer{background:#0F4459;color:#BFE3EE;padding:30px clamp(20px,4vw,32px);font-s
   var head = document.getElementById("galleryHead");
   var body = document.getElementById("galleryBody");
   function esc(s){ var d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
+
+  /* 给 img 绑定多级地址：第 i 个源失败/超时 -> 换下一个 */
+  function bindImg(img, path, firstOnly){
+    var srcs = [];
+    for(var c = 0; c < CDNS.length; c++){ srcs.push(CDNS[c] + path); }
+    srcs.push(LOCAL + path);
+    var idx = 0, done = false;
+    function advance(){
+      if(done) return;
+      idx++;
+      if(idx >= srcs.length){ done = true; return; }
+      img.src = srcs[idx];
+      if(firstOnly && idx < srcs.length - 1){
+        setTimeout(function(){
+          if(!img.complete || img.naturalWidth === 0){ advance(); }
+        }, 3000);
+      }
+    }
+    img.onerror = advance;
+    img.src = srcs[0];
+    if(firstOnly){
+      setTimeout(function(){
+        if(!img.complete || img.naturalWidth === 0){ advance(); }
+      }, 3000);
+    }
+  }
+
   function openGallery(key){
     var cur = G[key]; if(!cur) return;
     head.textContent = cur.imgs.length > 1 ? "共 " + cur.imgs.length + " 张 · 下滑查看" : "";
     var h = "";
     if(cur.imgs.length === 1){
-      h = '<div class="gallery-stage"><img src="' + cur.imgs[0] + '" alt="' + esc(cur.caps[0]) + '"></div><span class="gallery-cap">' + esc(cur.caps[0]) + '</span>';
+      h = '<div class="gallery-stage"><img alt="' + esc(cur.caps[0]) + '"></div><span class="gallery-cap">' + esc(cur.caps[0]) + '</span>';
     } else {
       h = '<div class="gallery-stack">';
       for(var i = 0; i < cur.imgs.length; i++){
-        h += '<figure><img src="' + cur.imgs[i] + '" alt="' + esc(cur.caps[i]) + '" loading="lazy"><figcaption>' + esc(cur.caps[i]) + '</figcaption></figure>';
+        h += '<figure><img alt="' + esc(cur.caps[i]) + '" loading="lazy"><figcaption>' + esc(cur.caps[i]) + '</figcaption></figure>';
       }
       h += '</div>';
     }
     body.innerHTML = h;
+    var imgs = body.querySelectorAll("img");
+    for(var j = 0; j < imgs.length; j++){
+      bindImg(imgs[j], cur.imgs[j], j === 0);
+    }
     body.scrollTop = 0;
     box.classList.add("open");
     box.setAttribute("aria-hidden","false");
@@ -1075,7 +1112,7 @@ footer{background:#0F4459;color:#BFE3EE;padding:30px clamp(20px,4vw,32px);font-s
     if(!box.classList.contains("open")) return;
     if(e.key === "Escape"){ closeGallery(); }
   });
-  /* ---- 后台预加载：页面加载完后再悄悄把截图拉进缓存，点击时秒开 ---- */
+  /* ---- 后台预加载：页面加载完悄悄把截图拉进缓存，点击秒开 ---- */
   window.addEventListener("load", function(){
     var queue = [];
     for(var k in G){ for(var i = 0; i < G[k].imgs.length; i++){ queue.push(G[k].imgs[i]); } }
@@ -1083,10 +1120,24 @@ footer{background:#0F4459;color:#BFE3EE;padding:30px clamp(20px,4vw,32px);font-s
     (function next(){
       if(n >= queue.length) return;
       var im = new Image();
-      im.onload = im.onerror = function(){ n++; setTimeout(next, 200); };
-      im.src = queue[n];
+      var ok = false;
+      im.onload = im.onerror = function(){ ok = true; n++; setTimeout(next, 150); };
+      im.src = CDNS[0] + queue[n];
+      setTimeout(function(){
+        if(!ok){ ok = true; n++; setTimeout(next, 150); }
+      }, 3500);
     })();
   });
+  /* ---- 头像照片超时兜底 ---- */
+  (function(){
+    var ph = document.querySelector(".photo img");
+    if(!ph) return;
+    var timer = setTimeout(function(){
+      if(!ph.complete || ph.naturalWidth === 0){ ph.src = "assets/photo.jpg"; }
+    }, 3000);
+    ph.addEventListener("load", function(){ clearTimeout(timer); });
+    ph.addEventListener("error", function(){ clearTimeout(timer); });
+  })();
 })();
 </script>
 </body>
