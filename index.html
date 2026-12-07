@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>雍齐 · 夏日作品集</title>
+<meta name="description" content="雍齐 · 产品实习生作品集｜夏日岛屿版">
+<link rel="icon" href='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8F%9D%EF%B8%8F%3C/text%3E%3C/svg%3E'>
+<link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Baloo+2:wght@600;800&display=swap">
+<style>
+
+:root{
+  --ink:#0F4459;
+  --ink2:#2A7C97;
+  --cream:#FFFDF6;
+  --sand:#F9E8BF;
+  --coral:#FF7A5C;
+  --sun:#FFCE55;
+  --leaf:#3FA45C;
+  --sea:#3FB0CE;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:#9BE0F1;
+  color:var(--ink);
+  font-family:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  line-height:1.7;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+.en{font-family:"Baloo 2","Noto Sans SC",sans-serif}
+button{font-family:inherit;border:none;background:none;cursor:pointer;color:inherit}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+
+/* ============ 舞台 ============ */
+.stage{position:relative;height:100svh;min-height:640px;overflow:hidden}
+.art{position:absolute;inset:-2%;width:104%;height:104%;will-change:transform;transition:transform .8s cubic-bezier(.19,1,.22,1)}
+.art-m{display:none}
+.sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 7s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-1.1deg)}50%{transform:rotate(1.1deg)}}
+.rock{transform-box:fill-box;transform-origin:50% 92%;animation:rock 5.5s ease-in-out infinite}
+@keyframes rock{0%,100%{transform:rotate(-2deg) translateY(0)}50%{transform:rotate(2deg) translateY(-4px)}}
+
+/* 顶部 */
+.top{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:24px clamp(20px,4vw,52px)}
+.top .left{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{display:flex;align-items:baseline;gap:12px}
+.logo b{font-size:19px;font-weight:900;letter-spacing:.04em}
+.logo .en{font-size:12px;letter-spacing:.2em;color:var(--ink2);opacity:.85}
+.tag-vibe{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:7px 14px;border-radius:999px;background:rgba(255,253,246,.85);
+  border:2px solid rgba(15,68,89,.14);font-size:11.5px;letter-spacing:.06em;color:var(--ink2);
+  backdrop-filter:blur(6px);
+}
+.tag-vibe i{width:6px;height:6px;border-radius:50%;background:var(--coral);display:block;animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.25}}
+
+/* 名字 */
+.hero-copy{position:absolute;left:clamp(20px,7.4vw,112px);top:clamp(80px,17vh,190px);z-index:15}
+.hero-copy .k{display:inline-flex;align-items:center;gap:9px;font-size:11px;letter-spacing:.24em;color:var(--ink2);margin-bottom:14px}
+.hero-copy .k::before{content:"";width:24px;height:2px;border-radius:2px;background:var(--coral);display:block}
+.hero-copy h1{
+  font-size:clamp(58px,8.4vw,118px);font-weight:900;line-height:.94;letter-spacing:-.03em;
+  color:#0B3B4D;
+  text-shadow:0 4px 0 rgba(255,255,255,.55);
+}
+.hero-copy .sub{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  margin-top:18px;font-size:14px;letter-spacing:.06em;color:#12546B;font-weight:500;
+}
+.hero-copy .sub s{width:5px;height:5px;border-radius:50%;background:var(--coral);text-decoration:none;display:block}
+.hero-copy .tip{
+  margin-top:20px;display:inline-block;font-size:11.5px;color:#2A7492;
+  background:rgba(255,253,246,.7);border-radius:10px;padding:6px 12px;border:1px dashed rgba(15,68,89,.22);
+}
+
+/* 照片 */
+.photo{
+  position:absolute;left:50%;top:56%;transform:translate(-50%,-50%) rotate(-2.5deg);
+  z-index:14;width:clamp(150px,15vw,214px);
+  border-radius:50%;padding:7px;background:var(--cream);
+  box-shadow:0 10px 0 rgba(15,68,89,.16),0 18px 40px rgba(15,68,89,.22);
+  transition:transform .5s cubic-bezier(.19,1,.22,1);
+}
+.photo img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:50%}
+.photo:hover{transform:translate(-50%,-50%) rotate(0) scale(1.05)}
+.photo::after{
+  content:"hi 👋";position:absolute;right:-14px;bottom:6px;
+  background:var(--cream);border:2px solid rgba(15,68,89,.12);border-radius:999px;
+  padding:4px 11px;font-size:11.5px;letter-spacing:.02em;color:var(--ink);
+  box-shadow:0 4px 0 rgba(15,68,89,.1);
+}
+
+/* 悬浮入口 */
+.hot{
+  position:absolute;z-index:18;display:flex;align-items:center;gap:10px;
+  padding:10px 18px 10px 12px;border-radius:999px;
+  background:var(--cream);border:2.5px solid var(--ink);
+  box-shadow:0 6px 0 rgba(15,68,89,.26);
+  font-size:13.5px;font-weight:700;letter-spacing:.02em;white-space:nowrap;
+  transition:transform .28s cubic-bezier(.19,1,.22,1),box-shadow .28s,background .28s;
+}
+.hot .ico{
+  width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
+  font-size:14px;line-height:1;flex:none;
+}
+.hot .ico.sun{background:#FFE9A8}
+.hot .ico.sea{background:#CDEDF7}
+.hot .ico.palm{background:#D6F0DC}
+.hot em{font-style:normal;font-size:10px;letter-spacing:.12em;color:#4E8AA1;font-weight:500;margin-left:2px}
+.hot:hover{transform:translateY(-4px);box-shadow:0 10px 0 rgba(15,68,89,.26)}
+.hot:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(15,68,89,.26)}
+
+.hot-sun{right:clamp(16px,5vw,76px);top:31%}
+.hot-sea{right:23%;top:36%}
+.hot-palm{left:27%;top:62%}
+
+@keyframes bob{50%{transform:translateY(-7px)}}
+.hot-sun .ico{animation:bob 3.4s ease-in-out infinite}
+.hot-sea .ico{animation:bob 4.1s ease-in-out infinite}
+.hot-palm .ico{animation:bob 3.7s ease-in-out infinite}
+
+/* 滚动提示 */
+.hint{
+  position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:18;
+  display:flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.14em;color:#2A7492;
+}
+.hint i{width:1px;height:22px;background:linear-gradient(#2A7492,transparent);display:block}
+
+/* ============ 页面下方 ============ */
+.below{background:var(--cream);position:relative;z-index:5}
+.strip{
+  max-width:1000px;margin:0 auto;padding:clamp(48px,7vw,84px) clamp(20px,4vw,32px);
+}
+.strip h3{font-size:clamp(22px,3vw,30px);font-weight:900;letter-spacing:-.02em;margin-bottom:8px}
+.strip p.lead{font-size:14px;color:#4C889D;margin-bottom:34px}
+
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{
+  background:#FFFCF0;border:2.5px solid rgba(15,68,89,.13);border-radius:22px;
+  padding:26px 22px 24px;transition:transform .3s,border-color .3s,box-shadow .3s;
+  cursor:pointer;text-align:left;display:block;width:100%;
+}
+.card:hover{transform:translateY(-6px);border-color:rgba(15,68,89,.34);box-shadow:0 12px 0 rgba(15,68,89,.1)}
+.card .ci{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:21px;margin-bottom:16px}
+.card .ci.sun{background:#FFEEC0}
+.card .ci.sea{background:#D6F1F9}
+.card .ci.palm{background:#DBF3E1}
+.card h4{font-size:17px;font-weight:900;letter-spacing:.01em}
+.card .desc{display:block;margin-top:8px;font-size:12.5px;color:#5E93A6;line-height:1.75}
+.card .arrow{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:12px;color:var(--coral);font-weight:700;letter-spacing:.04em}
+
+.aboutme{margin-top:56px;border-top:2px dashed rgba(15,68,89,.14);padding-top:34px}
+.aboutme h4{font-size:15px;font-weight:900;margin-bottom:14px}
+.aboutme ul{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:12px 26px}
+.aboutme li{font-size:13px;color:#3F7E93;display:flex;gap:10px;line-height:1.8}
+.aboutme li b{color:var(--ink);font-weight:700}
+.aboutme li::before{content:"◍";color:var(--coral);font-size:9px;margin-top:6px;flex:none}
+
+footer{background:#0F4459;color:#BFE3EE;padding:30px clamp(20px,4vw,32px);font-size:11.5px;letter-spacing:.1em}
+.foot-in{max-width:1000px;margin:0 auto;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.foot-in a{border-bottom:1px solid rgba(191,227,238,.35);transition:color .3s}
+.foot-in a:hover{color:#FFCE55}
+
+/* ============ 面板 ============ */
+.panel{
+  position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;
+  padding:clamp(12px,3vw,32px);
+  background:rgba(11,59,77,.42);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;
+}
+.panel.open{opacity:1;visibility:visible}
+.sheet{
+  position:relative;width:100%;max-width:860px;max-height:88svh;overflow-y:auto;
+  background:var(--cream);border-radius:26px;padding:clamp(26px,4vw,44px);
+  border:3px solid var(--ink);box-shadow:0 14px 0 rgba(15,68,89,.2);
+  transform:translateY(36px) scale(.97);transition:transform .45s cubic-bezier(.19,1,.22,1);
+  overscroll-behavior:contain;
+}
+.panel.open .sheet{transform:none}
+.sheet::-webkit-scrollbar{width:8px}
+.sheet::-webkit-scrollbar-thumb{background:rgba(15,68,89,.2);border-radius:4px}
+
+.sh-head{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.sh-head .badge{
+  width:46px;height:46px;border-radius:16px;display:grid;place-items:center;font-size:22px;flex:none;
+  border:2.5px solid rgba(15,68,89,.14);
+}
+.sh-head .badge.sun{background:#FFEEC0}
+.sh-head .badge.sea{background:#D6F1F9}
+.sh-head .badge.palm{background:#DBF3E1}
+.sh-head h2{font-size:clamp(21px,3vw,27px);font-weight:900;letter-spacing:-.01em}
+.sh-head .en2{font-size:11px;letter-spacing:.2em;color:#79A9B9;display:block;margin-top:2px}
+
+.sh-close{
+  position:absolute;top:18px;right:18px;width:36px;height:36px;border-radius:50%;
+  display:grid;place-items:center;background:#F0EBDB;font-size:15px;color:var(--ink);
+  transition:background .25s,transform .25s;z-index:2;
+}
+.sh-close:hover{background:var(--sun);transform:rotate(90deg)}
+
+.rule{height:2px;background:rgba(15,68,89,.1);border-radius:2px;margin:22px 0}
+
+/* 教育 */
+.edu-item{display:grid;grid-template-columns:96px 1fr;gap:20px;padding:18px 0;border-bottom:1px dashed rgba(15,68,89,.13)}
+.edu-item:last-child{border-bottom:none;padding-bottom:0}
+.edu-time{font-size:11.5px;letter-spacing:.04em;color:#79A9B9;padding-top:4px;line-height:1.6}
+.edu-main .t{font-size:16.5px;font-weight:900}
+.edu-main .s{display:block;margin-top:4px;font-size:13px;color:#4C889D}
+.edu-main .d{display:block;margin-top:6px;font-size:13px;color:#3F7E93;line-height:1.85}
+
+/* 实习 */
+.job{padding:22px 0;border-bottom:1px dashed rgba(15,68,89,.13)}
+.job:last-child{border-bottom:none;padding-bottom:4px}
+.job-top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.job-top .t{font-size:16.5px;font-weight:900}
+.job-top .s{font-size:12.5px;color:#4C889D}
+.job-top .time{margin-left:auto;font-size:11.5px;color:#79A9B9;letter-spacing:.04em}
+.job .desc{display:block;margin-top:10px;font-size:13.5px;color:#35758B;line-height:1.9}
+.job .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.job .tags span{font-size:11px;padding:4px 10px;border-radius:8px;background:#EFF6EA;color:#3F7C55;border:1px solid rgba(63,124,85,.16)}
+
+/* 技能 */
+.skill-g{margin-bottom:26px}
+.skill-g:last-child{margin-bottom:0}
+.skill-g .gh{display:flex;align-items:center;gap:9px;font-size:12px;letter-spacing:.16em;color:#79A9B9;margin-bottom:12px}
+.skill-g .gh::after{content:"";flex:1;height:1px;background:rgba(15,68,89,.1)}
+.chips{display:flex;gap:9px;flex-wrap:wrap}
+.chips span{
+  font-size:12.5px;padding:7px 14px;border-radius:11px;
+  background:#FFF7E0;border:1.5px solid rgba(15,68,89,.12);color:#2D6C82;
+  transition:transform .25s,background .25s,border-color .25s;
+}
+.chips span:hover{transform:translateY(-3px);background:#FFEFC2;border-color:rgba(255,122,92,.5)}
+.chips.hl span{background:#EAF6EE;border-color:rgba(63,164,92,.22);color:#2F7A48}
+
+/* 收尾 */
+.sh-foot{margin-top:30px;padding-top:22px;border-top:2px dashed rgba(15,68,89,.13);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.sh-foot span{font-size:12.5px;color:#6FA3B6}
+.sh-foot a{
+  display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;
+  padding:11px 20px;border-radius:999px;background:var(--ink);color:var(--cream);
+  box-shadow:0 4px 0 rgba(15,68,89,.22);transition:transform .25s,background .25s;
+}
+.sh-foot a:hover{background:var(--coral);transform:translateY(-2px)}
+
+/* ============ 响应式 ============ */
+@media (max-width:900px){
+  .three{grid-template-columns:1fr}
+  .aboutme ul{grid-template-columns:1fr}
+  .hot-sea{right:6%}
+}
+@media (max-width:760px){
+  .art{display:none}
+  .art-m{display:block}
+  .stage{min-height:100svh}
+  .hero-copy{top:15vh;left:24px;right:24px}
+  .hero-copy h1{font-size:clamp(52px,16vw,76px)}
+  .hero-copy .tip{font-size:11px}
+  .photo{top:60%;width:150px}
+  .hot{
+    position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));top:auto;left:auto;right:auto;
+    flex-direction:column;gap:5px;padding:11px 4px;width:31.5%;
+    font-size:12px;border-width:2px;box-shadow:0 4px 0 rgba(15,68,89,.26);border-radius:18px;
+  }
+  .hot-sun{left:3%;right:auto}
+  .hot-sea{left:34.2%;right:auto}
+  .hot-palm{left:65.5%;right:auto}
+  .hot em{display:none}
+  .hint{display:none}
+  .edu-item{grid-template-columns:1fr;gap:4px}
+  .job-top .time{margin-left:0;width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+
+</style>
+</head>
+<body>
+
+<!-- ================= 场景 ================= -->
+<div class="stage">
+  <svg class="art" id="art" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#8CDCF0"/>
+        <stop offset=".5" stop-color="#C4EFF8"/>
+        <stop offset="1" stop-color="#EDFAFD"/>
+      </linearGradient>
+      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#7DD5E8"/>
+        <stop offset=".45" stop-color="#46B7D5"/>
+        <stop offset="1" stop-color="#2A93B4"/>
+      </linearGradient>
+      <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#FDF2D2"/>
+        <stop offset="1" stop-color="#F2DCA2"/>
+      </linearGradient>
+      <radialGradient id="glow">
+        <stop offset="0" stop-color="#FFDA75" stop-opacity=".8"/>
+        <stop offset="1" stop-color="#FFDA75" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="glow2">
+        <stop offset="0" stop-color="#FFFFFF" stop-opacity=".85"/>
+        <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+
+    <!-- 天空 -->
+    <rect x="0" y="0" width="1440" height="520" fill="url(#sky)"/>
+    <circle cx="1128" cy="186" r="275" fill="url(#glow)" opacity=".62"/>
+
+    <!-- 太阳 -->
+    <g class="sun" transform="translate(1128,186)">
+      <g id="rays" opacity=".85"></g>
+      <circle r="88" fill="#FFD25E"/>
+      <circle r="74" fill="#FFDE86"/>
+      <circle cx="-26" cy="-28" r="19" fill="#FFF3C9" opacity=".85"/>
+    </g>
+
+    <!-- 云 -->
+    <g fill="#FFFFFF" opacity=".92">
+      <g class="cloud c1" transform="translate(470,72) scale(.86)">
+        <ellipse cx="0" cy="0" rx="62" ry="34"/>
+        <ellipse cx="56" cy="10" rx="46" ry="25"/>
+        <ellipse cx="-54" cy="12" rx="42" ry="23"/>
+        <ellipse cx="10" cy="-20" rx="36" ry="26"/>
+      </g>
+      <g class="cloud c2" transform="translate(772,158) scale(.58)">
+        <ellipse cx="0" cy="0" rx="62" ry="34"/>
+        <ellipse cx="56" cy="10" rx="46" ry="25"/>
+        <ellipse cx="-54" cy="12" rx="42" ry="23"/>
+        <ellipse cx="10" cy="-20" rx="36" ry="26"/>
+      </g>
+      <g class="cloud c3" transform="translate(1352,436) scale(.42)">
+        <ellipse cx="0" cy="0" rx="62" ry="34"/>
+        <ellipse cx="56" cy="10" rx="46" ry="25"/>
+        <ellipse cx="-54" cy="12" rx="42" ry="23"/>
+      </g>
+    </g>
+
+    <!-- 海鸥 -->
+    <g stroke="#2C6F87" stroke-width="3" fill="none" stroke-linecap="round" opacity=".65">
+      <path class="gull g1" d="M370,300 q11,-10 22,0 q11,-10 22,0"/>
+      <path class="gull g2" d="M470,250 q9,-8 18,0 q9,-8 18,0" stroke-width="2.5"/>
+      <path class="gull g3" d="M900,215 q9,-8 18,0 q9,-8 18,0" stroke-width="2.5"/>
+    </g>
+
+    <!-- 海 -->
+    <rect x="0" y="470" width="1440" height="430" fill="url(#sea)"/>
+    <rect x="0" y="470" width="1440" height="26" fill="#9EE3F0" opacity=".5"/>
+
+    <!-- 远浪 -->
+    <g fill="none" stroke="#FFFFFF" stroke-linecap="round">
+      <path class="wv w1" stroke-width="4" opacity=".4"/>
+      <path class="wv w2" stroke-width="3.5" opacity=".3"/>
+      <path class="wv w3" stroke-width="5" opacity=".45"/>
+      <path class="wv w4" stroke-width="4" opacity=".28"/>
+    </g>
+
+    <!-- 帆船 -->
+    <g class="boat" transform="translate(905,486)">
+      <g class="boat-in">
+        <path d="M-3,-118 L-3,-16 L-58,-16 Z" fill="#FFF6DC" stroke="#12546B" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M6,-104 L6,-16 L64,-16 Z" fill="#FFFDF6" stroke="#12546B" stroke-width="3.5" stroke-linejoin="round"/>
+        <rect x="-2" y="-124" width="5" height="126" rx="2.5" fill="#12546B"/>
+        <path d="M3,-124 L26,-113 L3,-100 Z" fill="#FF7A5C"/>
+        <path d="M-62,-14 L66,-14 L46,16 L-42,16 Z" fill="#FFFDF6" stroke="#12546B" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M-42,16 L46,16 L40,26 L-36,26 Z" fill="#FFB39C" stroke="#12546B" stroke-width="3" stroke-linejoin="round"/>
+      </g>
+      <ellipse cx="0" cy="34" rx="62" ry="8" fill="#1C7FA0" opacity=".22"/>
+    </g>
+
+    <!-- 沙滩 -->
+    <path d="M0,900 L0,672 C220,648 384,700 548,754 C688,800 828,806 966,764 C1122,716 1302,670 1440,686 L1440,900 Z" fill="url(#sand)"/>
+    <path d="M0,672 C220,648 384,700 548,754 C688,800 828,806 966,764 C1122,716 1302,670 1440,686"
+          fill="none" stroke="#FFFFFF" stroke-width="9" opacity=".85" stroke-linecap="round"/>
+    <path d="M0,690 C220,666 384,718 548,772 C688,818 828,824 966,782 C1122,734 1302,688 1440,704"
+          fill="none" stroke="#FFFFFF" stroke-width="4" opacity=".45" stroke-linecap="round"/>
+
+    <!-- 遮阳伞 + 沙滩巾 -->
+    <g transform="translate(1146,812)">
+      <path d="M-6,0 C-10,-28 -12,-52 -14,-72" stroke="#B07449" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <path d="M-80,-70 Q-14,-116 52,-70 Z" fill="#FF9E80" stroke="#12546B" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M-14,-70 Q-34,-104 -60,-78 Z" fill="#FFC2AC"/>
+      <path d="M-14,-70 Q6,-104 30,-80 Z" fill="#FFC2AC"/>
+      <path d="M-14,-88 L-14,-72" stroke="#FFFDF6" stroke-width="3"/>
+      <path d="M24,16 L92,10 L98,30 L30,36 Z" fill="#FFE0D2" stroke="#12546B" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M58,12 L64,32" stroke="#FFB39C" stroke-width="3"/>
+    </g>
+
+    <!-- 棕榈树：左 -->
+    <g class="palm palm-l" transform="translate(206,862)">
+      <path d="M-6,0 C-20,-88 -6,-176 26,-252" stroke="#B87F52" stroke-width="23" stroke-linecap="round" fill="none"/>
+      <path d="M-6,0 C-20,-88 -6,-176 26,-252" stroke="#D6A277" stroke-width="12" stroke-linecap="round" fill="none" opacity=".6"/>
+      <g transform="translate(26,-256)">
+        <g transform="rotate(-14)"><path class="leaf" d="M0,0 C50,-34 122,-42 176,-6 C120,10 48,8 0,0 Z" fill="#4FB268"/></g>
+        <g transform="rotate(36)"><path class="leaf" d="M0,0 C46,-32 110,-40 158,-6 C108,10 44,8 0,0 Z" fill="#3FA45C"/></g>
+        <g transform="rotate(88)"><path class="leaf" d="M0,0 C50,-34 122,-42 176,-6 C120,10 48,8 0,0 Z" fill="#5BBD74"/></g>
+        <g transform="rotate(140)"><path class="leaf" d="M0,0 C46,-32 110,-40 158,-6 C108,10 44,8 0,0 Z" fill="#3FA45C"/></g>
+        <g transform="rotate(192)"><path class="leaf" d="M0,0 C50,-34 122,-42 176,-6 C120,10 48,8 0,0 Z" fill="#4FB268"/></g>
+        <g transform="rotate(244)"><path class="leaf" d="M0,0 C46,-32 110,-40 158,-6 C108,10 44,8 0,0 Z" fill="#5BBD74"/></g>
+        <g transform="rotate(296)"><path class="leaf" d="M0,0 C50,-34 122,-42 176,-6 C120,10 48,8 0,0 Z" fill="#3FA45C"/></g>
+        <circle r="13" fill="#3A9355" opacity=".55"/>
+        <circle cx="14" cy="14" r="9" fill="#B87F52"/>
+        <circle cx="-6" cy="20" r="8" fill="#A66F45"/>
+        <circle cx="22" cy="24" r="7.5" fill="#B87F52"/>
+      </g>
+    </g>
+
+    <!-- 棕榈树：右 -->
+    <g class="palm palm-r" transform="translate(1308,856) scale(.76)">
+      <path d="M6,0 C20,-84 6,-170 -24,-244" stroke="#B87F52" stroke-width="23" stroke-linecap="round" fill="none"/>
+      <path d="M6,0 C20,-84 6,-170 -24,-244" stroke="#D6A277" stroke-width="12" stroke-linecap="round" fill="none" opacity=".55"/>
+      <g transform="translate(-24,-248)">
+        <g transform="rotate(-14)"><path class="leaf" d="M0,0 C50,-34 122,-42 176,-6 C120,10 48,8 0,0 Z" fill="#3FA45C"/></g>
+        <g transform="rotate(36)"><path class="leaf" d="M0,0 C46,-32 110,-40 158,-6 C108,10 44,8 0,0 Z" fill="#5BBD74"/></g>
+        <g transform="rotate(88)"><path class="leaf" d="M0,0 C50,-34 122,-42 176,-6 C120,10 48,8 0,0 Z" fill="#4FB268"/></g>
+        <g transform="rotate(140)"><path class="leaf" d="M0,0 C46,-32 110,-40 158,-6 C108,10 44,8 0,0 Z" fill="#5BBD74"/></g>
+        <g transform="rotate(192)"><path class="leaf" d="M0,0 C50,-34 122,-42 176,-6 C120,10 48,8 0,0 Z" fill="#3FA45C"/></g>
+        <g transform="rotate(244)"><path class="leaf" d="M0,0 C46,-32 110,-40 158,-6 C108,10 44,8 0,0 Z" fill="#4FB268"/></g>
+        <g transform="rotate(296)"><path class="leaf" d="M0,0 C50,-34 122,-42 176,-6 C120,10 48,8 0,0 Z" fill="#5BBD74"/></g>
+        <circle r="12" fill="#3A9355" opacity=".5"/>
+      </g>
+    </g>
+
+    <!-- 沙滩小装饰 -->
+    <g opacity=".55">
+      <ellipse cx="520" cy="836" rx="13" ry="7" fill="#E8CE92"/>
+      <ellipse cx="586" cy="862" rx="9" ry="5" fill="#E8CE92"/>
+      <ellipse cx="760" cy="852" rx="11" ry="6" fill="#E8CE92"/>
+    </g>
+  </svg>
+
+
+  <!-- 移动端场景 -->
+  <svg class="art art-m" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="skyM" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#8CDCF0"/><stop offset=".55" stop-color="#C4EFF8"/><stop offset="1" stop-color="#EDFAFD"/>
+      </linearGradient>
+      <linearGradient id="seaM" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#7DD5E8"/><stop offset=".45" stop-color="#46B7D5"/><stop offset="1" stop-color="#2A93B4"/>
+      </linearGradient>
+      <linearGradient id="sandM" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#FDF2D2"/><stop offset="1" stop-color="#F2DCA2"/>
+      </linearGradient>
+      <radialGradient id="glowM"><stop offset="0" stop-color="#FFDA75" stop-opacity=".6"/><stop offset="1" stop-color="#FFDA75" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect x="0" y="0" width="390" height="470" fill="url(#skyM)"/>
+    <circle cx="316" cy="126" r="130" fill="url(#glowM)"/>
+    <g class="sunM" transform="translate(316,126)">
+      <g class="raysM"></g>
+      <circle r="46" fill="#FFD25E"/><circle r="38" fill="#FFDE86"/>
+      <circle cx="-13" cy="-15" r="10" fill="#FFF3C9" opacity=".85"/>
+    </g>
+    <g fill="#FFFFFF" opacity=".9">
+      <g transform="translate(92,96) scale(.46)"><ellipse rx="62" ry="34"/><ellipse cx="56" cy="10" rx="46" ry="25"/><ellipse cx="-54" cy="12" rx="42" ry="23"/><ellipse cx="10" cy="-20" rx="36" ry="26"/></g>
+    </g>
+    <rect x="0" y="470" width="390" height="380" fill="url(#seaM)"/>
+    <rect x="0" y="470" width="390" height="18" fill="#9EE3F0" opacity=".5"/>
+    <g fill="none" stroke="#FFFFFF" stroke-linecap="round">
+      <path class="wvm wm1" stroke-width="3" opacity=".35"/>
+      <path class="wvm wm2" stroke-width="2.5" opacity=".28"/>
+      <path class="wvm wm3" stroke-width="3.5" opacity=".4"/>
+    </g>
+    <g transform="translate(308,652) scale(0.5)"><g class="rock">
+        <path d="M-3,-118 L-3,-16 L-58,-16 Z" fill="#FFF6DC" stroke="#12546B" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M6,-104 L6,-16 L64,-16 Z" fill="#FFFDF6" stroke="#12546B" stroke-width="4" stroke-linejoin="round"/>
+        <rect x="-2" y="-124" width="5" height="126" rx="2.5" fill="#12546B"/>
+        <path d="M3,-124 L26,-113 L3,-100 Z" fill="#FF7A5C"/>
+        <path d="M-62,-14 L66,-14 L46,16 L-42,16 Z" fill="#FFFDF6" stroke="#12546B" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M-42,16 L46,16 L40,26 L-36,26 Z" fill="#FFB39C" stroke="#12546B" stroke-width="3" stroke-linejoin="round"/>
+    </g></g>
+    <path d="M0,844 L0,700 C84,684 168,712 244,746 C306,774 352,762 390,742 L390,844 Z" fill="url(#sandM)"/>
+    <path d="M0,700 C84,684 168,712 244,746 C306,774 352,762 390,742" fill="none" stroke="#FFFFFF" stroke-width="7" opacity=".85" stroke-linecap="round"/>
+    <g transform="translate(56,742) scale(0.56)"><g class="sway"><path d="M-6,0 C-20,-88 -6,-176 26,-252" stroke="#B87F52" stroke-width="23" stroke-linecap="round" fill="none"/><path d="M-6,0 C-20,-88 -6,-176 26,-252" stroke="#D6A277" stroke-width="12" stroke-linecap="round" fill="none" opacity=".55"/><g transform="translate(26,-256)"><g transform="rotate(-14)"><path d="M0,0 C50,-34 122,-42 176,-6 C120,10 48,8 0,0 Z" fill="#4FB268"/></g><g transform="rotate(36)"><path d="M0,0 C46,-32 110,-40 158,-6 C108,10 44,8 0,0 Z" fill="#3FA45C"/></g><g transform="rotate(88)"><path d="M0,0 C50,-34 122,-42 176,-6 C120,10 48,8 0,0 Z" fill="#5BBD74"/></g><g transform="rotate(140)"><path d="M0,0 C46,-32 110,-40 158,-6 C108,10 44,8 0,0 Z" fill="#3FA45C"/></g><g transform="rotate(192)"><path d="M0,0 C50,-34 122,-42 176,-6 C120,10 48,8 0,0 Z" fill="#4FB268"/></g><g transform="rotate(244)"><path d="M0,0 C46,-32 110,-40 158,-6 C108,10 44,8 0,0 Z" fill="#5BBD74"/></g><g transform="rotate(296)"><path d="M0,0 C50,-34 122,-42 176,-6 C120,10 48,8 0,0 Z" fill="#3FA45C"/></g><circle cx="14" cy="14" r="9" fill="#B87F52"/><circle cx="-6" cy="20" r="8" fill="#A66F45"/><circle cx="22" cy="24" r="7.5" fill="#B87F52"/></g></g></g>
+    g>
+  </svg>
+
+  <header class="top">
+    <div class="left"><div class="logo"><b>雍齐</b><span class="en">YONG QI</span></div><div class="tag-vibe"><i></i><span>vibe coded</span></div></div>
+  </header>
+
+  <div class="hero-copy">
+    <span class="k">SUMMER PORTFOLIO · 2026</span>
+    <h1>雍齐</h1>
+    <div class="sub">
+      <span>产品实习生</span><s></s><span>产品运营</span><s></s><span>广州</span>
+    </div>
+    <span class="tip">点一下太阳、海浪、棕榈树 ↓</span>
+  </div>
+
+  <figure class="photo">
+    <img src="assets/photo.jpg" alt="雍齐">
+  </figure>
+
+  <button class="hot hot-sun" data-open="p-edu">
+    <span class="ico sun">☀</span><span>教育背景</span><em>2 段</em>
+  </button>
+  <button class="hot hot-sea" data-open="p-work">
+    <span class="ico sea">🌊</span><span>实习经历</span><em>3 段</em>
+  </button>
+  <button class="hot hot-palm" data-open="p-skill">
+    <span class="ico palm">🌴</span><span>技能</span><em>4 类</em>
+  </button>
+
+  <div class="hint"><span>往下看，还有两个项目</span><i></i></div>
+</div>
+
+<!-- ================= 下方 ================= -->
+<div class="below">
+  <div class="strip">
+    <h3>也想过能不能做出点东西</h3>
+    <p class="lead">除了上面三块，还自己跑过两个从 0 开始的事。</p>
+
+    <div class="three">
+      <div class="card">
+        <span class="ci palm">🌱</span>
+        <h4>自媒体账号</h4>
+        <span class="desc">冷启动一个月涨粉 4000+，单条最高播放 100 万，接过 2 笔商单。定位、选题、剪辑、发布都是自己来。</span>
+        <span class="arrow">2025.12 — 至今</span>
+      </div>
+      <div class="card">
+        <span class="ci sea">📚</span>
+        <h4>在线课程管理系统</h4>
+        <span class="desc">给师生做的课程工具。需求文档、功能架构、3 版方案迭代，提出 12 项交互优化并落地。</span>
+        <span class="arrow">2025.06 — 2026.05</span>
+      </div>
+      <div class="card" data-open="p-vibe">
+        <span class="ci sun">✨</span>
+        <h4>这个页面本身</h4>
+        <span class="desc">从场景插画到交互，全程 AI 协作完成。想看怎么做的，点进来。</span>
+        <span class="arrow">怎么做的 →</span>
+      </div>
+    </div>
+
+    <div class="aboutme">
+      <h4>其他</h4>
+      <ul>
+        <li><span><b>本科</b>：计算机科学与技术，看得懂系统逻辑，能跟研发把话说清楚。</span></li>
+        <li><span><b>现在</b>：广东海洋大学读研，产品这条路一直没放下。</span></li>
+        <li><span><b>联系电话</b>：130 0192 2113</span></li>
+        <li><span><b>邮箱</b>：yongqi24716@163.com</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>
+    <div class="foot-in">
+      <span>© 2026 雍齐 · 夏日作品集</span>
+      <span>Made with AI · <a href="https://my.feishu.cn/file/OdQzbQCpYooARLxDpLAcwj1sn2f" target="_blank" rel="noopener">下载简历 PDF</a></span>
+    </div>
+  </footer>
+</div>
+
+<!-- ================= 面板：教育背景 ================= -->
+<div class="panel" id="p-edu">
+  <div class="sheet">
+    <button class="sh-close" data-close>✕</button>
+    <div class="sh-head">
+      <span class="badge sun">☀</span>
+      <div>
+        <h2>教育背景</h2>
+        <span class="en2">EDUCATION</span>
+      </div>
+    </div>
+    <div class="rule"></div>
+    <div class="edu-item">
+      <span class="edu-time">2026.09 — 至今</span>
+      <div class="edu-main">
+        <span class="t">广东海洋大学</span>
+        <span class="s">渔业发展 · 硕士在读</span>
+        <span class="d">跨专业读研。上课之外的时间，基本都花在产品学习和做项目上。</span>
+      </div>
+    </div>
+    <div class="edu-item">
+      <span class="edu-time">2022.09 — 2026.06</span>
+      <div class="edu-main">
+        <span class="t">丽江文化旅游学院</span>
+        <span class="s">计算机科学与技术 · 本科</span>
+        <span class="d">写过代码，所以看得懂系统怎么运转，也知道一个需求在研发那边会卡在哪里。</span>
+      </div>
+    </div>
+    <div class="sh-foot">
+      <span>想了解课程或成绩，可以单独聊。</span>
+      <a href="#work" data-open="p-work">看实习经历 →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 面板：实习经历 ================= -->
+<div class="panel" id="p-work">
+  <div class="sheet">
+    <button class="sh-close" data-close>✕</button>
+    <div class="sh-head">
+      <span class="badge sea">🌊</span>
+      <div>
+        <h2>实习经历</h2>
+        <span class="en2">EXPERIENCE</span>
+      </div>
+    </div>
+    <div class="rule"></div>
+
+    <div class="job">
+      <div class="job-top">
+        <span class="t">梁燕酒业</span>
+        <span class="s">产品经理实习生 · 碰碰杯 B2B 酒水订货平台</span>
+        <span class="time">2026.04 — 2026.09</span>
+      </div>
+      <span class="desc">
+        下游商户在平台上下单订货，背后要跟公司内部进销存打通。授信、账期、退货这些规则一层套一层，
+        我做的事就是把这些对不上的地方一条一条找出来，写清楚，推着研发改掉。
+      </span>
+      <div class="tags"><span>需求说明</span><span>问题台账</span><span>测试验收</span><span>上线回归</span><span>双系统对账</span></div>
+    </div>
+
+    <div class="job">
+      <div class="job-top">
+        <span class="t">高途教育</span>
+        <span class="s">新媒体运营实习生 · 小红书</span>
+        <span class="time">2026.01 — 2026.03</span>
+      </div>
+      <span class="desc">
+        从选题、脚本、剪辑到发布全流程自己做，评论区和私信也要接住。
+        每周把用户问得最多的问题倒回内容侧，渠道精准客资量提升了 20%。
+      </span>
+      <div class="tags"><span>内容选题</span><span>私信承接</span><span>用户分层</span><span>转化提升</span></div>
+    </div>
+
+    <div class="job">
+      <div class="job-top">
+        <span class="t">四川觅屿文化</span>
+        <span class="s">策划执行实习生 · 线下活动</span>
+        <span class="time">2025.07 — 2025.10</span>
+      </div>
+      <span class="desc">
+        甲方丢来一句话，我们要交出一整套能落地的方案：主题、流程、物料、主持词。
+        活动前驻场盯搭建，现场盯节奏，结束后做复盘。
+      </span>
+      <div class="tags"><span>方案撰写</span><span>甲方对接</span><span>物料迭代</span><span>现场执行</span></div>
+    </div>
+
+    <div class="sh-foot">
+      <span>完整版在简历里，这里只挑了重点。</span>
+      <a href="https://my.feishu.cn/file/OdQzbQCpYooARLxDpLAcwj1sn2f" target="_blank" rel="noopener">下载简历 PDF →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 面板：技能 ================= -->
+<div class="panel" id="p-skill">
+  <div class="sheet">
+    <button class="sh-close" data-close>✕</button>
+    <div class="sh-head">
+      <span class="badge palm">🌴</span>
+      <div>
+        <h2>技能</h2>
+        <span class="en2">SKILLS</span>
+      </div>
+    </div>
+    <div class="rule"></div>
+
+    <div class="skill-g">
+      <div class="gh"><span>产品侧</span></div>
+      <div class="chips">
+        <span>需求收集与说明撰写</span><span>用户反馈归集</span><span>功能测试</span>
+        <span>上线验收</span><span>竞品调研</span><span>业务流程梳理</span>
+      </div>
+    </div>
+
+    <div class="skill-g">
+      <div class="gh"><span>运营侧</span></div>
+      <div class="chips">
+        <span>内容选题与脚本</span><span>私域承接</span><span>用户分层沟通</span>
+        <span>活动策划与执行</span><span>数据核对与复盘</span>
+      </div>
+    </div>
+
+    <div class="skill-g">
+      <div class="gh"><span>工具</span></div>
+      <div class="chips">
+        <span>Excel（透视 / VLOOKUP / 对账）</span><span>Axure / Figma 基础原型</span>
+        <span>SQL 基础查询</span><span>剪映 · 可画</span>
+      </div>
+    </div>
+
+    <div class="skill-g">
+      <div class="gh"><span>Vibe Coding</span></div>
+      <div class="chips hl">
+        <span>用 AI 把想法直接做成能跑的原型</span><span>不写框架，也能上线</span><span>这个页面就是</span>
+      </div>
+    </div>
+
+    <div class="sh-foot">
+      <span>工具都是够用就行，学得快。</span>
+      <a href="#vibe" data-open="p-vibe">看这个页面怎么做的 →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 面板：vibe coding ================= -->
+<div class="panel" id="p-vibe">
+  <div class="sheet">
+    <button class="sh-close" data-close>✕</button>
+    <div class="sh-head">
+      <span class="badge sun">✨</span>
+      <div>
+        <h2>这个页面是怎么来的</h2>
+        <span class="en2">VIBE CODING</span>
+      </div>
+    </div>
+    <div class="rule"></div>
+
+    <div class="job">
+      <div class="job-top"><span class="t">场景是画的，不是找的</span></div>
+      <span class="desc">天空、海面、沙滩、太阳、两棵棕榈树，全部用 SVG 手写路径画出来，没有用一张素材图。所以随便缩放都不糊。</span>
+    </div>
+
+    <div class="job">
+      <div class="job-top"><span class="t">动的部分都是代码</span></div>
+      <span class="desc">海浪一层层往左推、太阳的射线在转、棕榈叶在摆、帆船在晃、云在飘。全部是 CSS 动画和 SVG 动画，没有视频，也没有 GIF。</span>
+    </div>
+
+    <div class="job">
+      <div class="job-top"><span class="t">交互是自己想的</span></div>
+      <span class="desc">三块内容没有做成传统的导航栏，而是挂在太阳、海浪、棕榈树上。点哪个就开哪个，关掉回到海滩。</span>
+    </div>
+
+    <div class="job">
+      <div class="job-top"><span class="t">用了多久</span></div>
+      <span class="desc">从有想法到上线，大概两小时。中间改了三版配色、两次构图。我不会写复杂的前端，但我能让想法当天就变成一个能发给别人看的链接。</span>
+    </div>
+
+    <div class="sh-foot">
+      <span>这就是我理解的 vibe coding：先做出来，再做好。</span>
+      <a href="https://my.feishu.cn/file/OdQzbQCpYooARLxDpLAcwj1sn2f" target="_blank" rel="noopener">下载简历 PDF →</a>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---- 太阳射线 ---- */
+  var rays = document.getElementById("rays");
+  if(rays){
+    var n = 16;
+    for(var i=0;i<n;i++){
+      var a = (360/n)*i;
+      var len = i%2===0 ? 46 : 30;
+      var r = document.createElementNS("http://www.w3.org/2000/svg","rect");
+      r.setAttribute("x",-4.5); r.setAttribute("y",-96-len);
+      r.setAttribute("width",9); r.setAttribute("height",len);
+      r.setAttribute("rx",4.5); r.setAttribute("fill","#FFD25E");
+      r.setAttribute("transform","rotate("+a+")");
+      r.setAttribute("opacity", i%2===0? .95 : .6);
+      rays.appendChild(r);
+    }
+    if(!reduce && rays.animate){
+      rays.animate([{transform:"rotate(0deg)"},{transform:"rotate(360deg)"}],{duration:60000,iterations:Infinity});
+      rays.style.transformOrigin = "1128px 186px";
+    }
+  }
+
+  /* ---- 波浪路径 ---- */
+  function wavePath(y, amp, period, width){
+    var d = "M0,"+y;
+    var x = 0;
+    while(x < width){
+      d += " q"+(period/4)+","+(-amp)+" "+(period/2)+",0 q"+(period/4)+","+(amp)+" "+(period/2)+",0";
+      x += period;
+    }
+    return d;
+  }
+  var waveCfg = [
+    {cls:"w1", y:534, amp:9,  p:220, w:2900, op:.4},
+    {cls:"w2", y:596, amp:12, p:260, w:2900, op:.3},
+    {cls:"w3", y:666, amp:10, p:200, w:2900, op:.42},
+    {cls:"w4", y:730, amp:13, p:300, w:2900, op:.26}
+  ];
+  waveCfg.forEach(function(c,idx){
+    var el = document.querySelector("."+c.cls);
+    if(!el) return;
+    el.setAttribute("d", wavePath(c.y, c.amp, c.p, c.w));
+    if(!reduce){
+      el.style.animation = "waveMove "+(7+idx*2.2)+"s linear infinite";
+      el.style.animationDirection = idx%2 ? "reverse" : "normal";
+    }
+  });
+  var st = document.createElement("style");
+  st.textContent = "@keyframes waveMove{from{transform:translateX(0)}to{transform:translateX(-440px)}}";
+  document.head.appendChild(st);
+
+
+  /* ---- 移动端：太阳射线与波浪 ---- */
+  var raysM = document.querySelector(".raysM");
+  if(raysM){
+    for(var k=0;k<12;k++){
+      var ang=(360/12)*k, ln = k%2===0 ? 20 : 13;
+      var rr=document.createElementNS("http://www.w3.org/2000/svg","rect");
+      rr.setAttribute("x",-2.5); rr.setAttribute("y",-52-ln); rr.setAttribute("width",5);
+      rr.setAttribute("height",ln); rr.setAttribute("rx",2.5); rr.setAttribute("fill","#FFD25E");
+      rr.setAttribute("transform","rotate("+ang+")"); rr.setAttribute("opacity",k%2? .6:.95);
+      raysM.appendChild(rr);
+    }
+  }
+  [["wm1",520,5,120],["wm2",580,7,150],["wm3",650,6,130]].forEach(function(cfg,ix){
+    var el=document.querySelector("."+cfg[0]); if(!el) return;
+    var d="M0,"+cfg[1], x=0;
+    while(x<900){ d+=" q"+(cfg[3]/4)+","+(-cfg[2])+" "+(cfg[3]/2)+",0 q"+(cfg[3]/4)+","+cfg[2]+" "+(cfg[3]/2)+",0"; x+=cfg[3]; }
+    el.setAttribute("d",d);
+    if(!reduce){ el.style.animation = "waveMove "+(8+ix*2)+"s linear infinite"; el.style.animationDirection = ix%2?"reverse":"normal"; }
+  });
+
+  /* ---- 视差 ---- */
+  var art = document.getElementById("art");
+  var stage = document.querySelector(".stage");
+  if(!reduce && art && stage){
+    stage.addEventListener("mousemove", function(e){
+      var w = stage.clientWidth, h = stage.clientHeight;
+      var px = (e.clientX / w - .5), py = (e.clientY / h - .5);
+      art.style.transform = "scale(1.05) translate("+(px*-14)+"px,"+(py*-10)+"px)";
+    });
+    stage.addEventListener("mouseleave", function(){ art.style.transform = ""; });
+  }
+
+  /* ---- 面板 ---- */
+  var panels = document.querySelectorAll(".panel");
+  function closeAll(){
+    panels.forEach(function(p){ p.classList.remove("open"); });
+    document.body.style.overflow = "";
+  }
+  function open(id){
+    var p = document.getElementById(id);
+    if(!p) return;
+    closeAll();
+    p.classList.add("open");
+    document.body.style.overflow = "hidden";
+    p.querySelector(".sheet").scrollTop = 0;
+  }
+  document.addEventListener("click", function(e){
+    var op = e.target.closest("[data-open]");
+    if(op){
+      e.preventDefault();
+      var id = op.getAttribute("data-open");
+      var card = op.closest(".panel");
+      if(card) closeAll();
+      setTimeout(function(){ open(id); }, card ? 180 : 0);
+      return;
+    }
+    if(e.target.closest("[data-close]")){ closeAll(); return; }
+    if(e.target.classList && e.target.classList.contains("panel")){ closeAll(); }
+  });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape") closeAll();
+  });
+
+  /* ---- 场景元素微交互 ---- */
+  var map = {"p-edu":".sun", "p-work":".boat-in", "p-skill":".palm-l"};
+  Object.keys(map).forEach(function(id){
+    var btn = document.querySelector('[data-open="'+id+'"]');
+    var el = document.querySelector(map[id]);
+    if(!btn || !el) return;
+    btn.addEventListener("mouseenter", function(){
+      el.style.transition = "transform .45s cubic-bezier(.19,1,.22,1)";
+      el.style.transform = (id === "p-skill" ? "scale(1.07)" : "scale(1.12)");
+    });
+    btn.addEventListener("mouseleave", function(){
+      el.style.transform = "";
+    });
+  });
+})();
+</script>
+</body>
+</html>
