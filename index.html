@@ -279,6 +279,72 @@ footer{background:#0F4459;color:#BFE3EE;padding:30px clamp(20px,4vw,32px);font-s
   *{animation:none!important;transition:none!important}
 }
 
+
+/* ============ 贝壳截图入口 ============ */
+.shell-btn{position:relative;display:inline-flex;align-items:center;gap:14px;margin-top:16px;background:none;border:none;cursor:pointer;padding:4px}
+.shell-rays{position:absolute;left:50%;top:50%;width:104px;height:104px;margin:-52px 0 0 -52px;border:2.5px dashed rgba(15,68,89,.4);border-radius:50%;animation:raySpin 16s linear infinite;pointer-events:none}
+.shell-btn:hover .shell-rays{border-color:var(--coral);animation-duration:6s}
+@keyframes raySpin{to{transform:rotate(360deg)}}
+.shell-body{position:relative;width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 34% 30%,#FFF6DC,#F3DFA6);border:2.5px solid var(--ink);box-shadow:0 6px 0 rgba(15,68,89,.22);overflow:hidden;transition:transform .35s cubic-bezier(.19,1,.22,1)}
+.shell-body svg{width:60px;height:60px;display:block}
+.shell-body::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.8) 50%,transparent 58%);transform:translateX(-140%)}
+.shell-btn:hover .shell-body{transform:scale(1.12) rotate(-5deg)}
+.shell-btn:hover .shell-body::after{animation:shine 1s ease}
+@keyframes shine{to{transform:translateX(140%)}}
+.shell-1 .shell-body{animation:bob 2.6s ease-in-out infinite}
+.shell-2 .shell-body{animation:rock2 3.2s ease-in-out infinite;transform-origin:50% 92%}
+.shell-3 .shell-body{animation:floaty 3.4s ease-in-out infinite}
+.shell-4 .shell-body{animation:hop 1.9s cubic-bezier(.34,1.56,.64,1) infinite}
+.shell-5 .shell-body{animation:sway2 3s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes rock2{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-7px) rotate(4deg)}}
+@keyframes hop{0%,100%{transform:translateY(0)}35%{transform:translateY(-9px)}58%{transform:translateY(0) scale(1.05,.94)}72%{transform:translateY(-2px)}}
+@keyframes sway2{0%,100%{transform:translateX(-3px) rotate(-6deg)}50%{transform:translateX(3px) rotate(6deg)}}
+.shell-spark{position:absolute;left:60px;top:2px;font-size:16px;color:var(--coral);pointer-events:none;animation:sparkle 2.2s ease-in-out infinite;text-shadow:0 2px 0 rgba(15,68,89,.25)}
+.shell-3 .shell-spark{color:#2A7C97}
+.shell-4 .shell-spark{color:#3FA45C}
+@keyframes sparkle{0%,100%{opacity:.25;transform:scale(.6) rotate(0deg)}50%{opacity:1;transform:scale(1.15) rotate(40deg)}}
+.shell-hint{position:relative;font-size:11.5px;font-weight:700;letter-spacing:.04em;color:var(--ink);background:#FFFDF6;border:2px solid var(--ink);border-radius:999px;padding:6px 13px;box-shadow:0 4px 0 rgba(15,68,89,.2);white-space:nowrap;animation:hintPulse 1.7s ease-in-out infinite}
+.shell-btn:hover .shell-hint{background:var(--sun)}
+@keyframes hintPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06);background:#FFE9C9}}
+.shell-hint b{display:inline-block;margin-left:5px;animation:arrowB 1.7s ease-in-out infinite}
+@keyframes arrowB{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+@media (max-width:640px){
+.shell-body{width:66px;height:66px}
+.shell-body svg{width:50px;height:50px}
+.shell-rays{width:88px;height:88px;margin:-44px 0 0 -44px}
+.shell-spark{left:50px}
+.shell-hint{font-size:10.5px;padding:5px 10px}
+}
+/* ============ 截图灯箱 ============ */
+.gallery{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:clamp(14px,4vw,44px);background:rgba(11,59,77,.5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.gallery.open{opacity:1;visibility:visible}
+.gallery-sheet{position:relative;width:min(880px,94vw);max-height:92vh;display:flex;flex-direction:column;background:#FFFDF6;border:3px solid var(--ink);border-radius:22px;box-shadow:0 12px 0 rgba(15,68,89,.3);padding:16px;transform:scale(.93) translateY(14px);transition:transform .28s cubic-bezier(.34,1.56,.64,1)}
+.gallery.open .gallery-sheet{transform:none}
+.gallery-stage{flex:1;min-height:120px;display:grid;place-items:center;background:#fff;border-radius:14px;border:2px dashed rgba(15,68,89,.18);overflow:hidden;padding:10px}
+.gallery-stage img{max-width:100%;max-height:62vh;object-fit:contain;border-radius:8px;display:block}
+.gallery-close{position:absolute;top:-15px;right:-15px;width:42px;height:42px;border-radius:50%;background:var(--coral);border:2.5px solid var(--ink);color:#fff;font-size:16px;line-height:1;box-shadow:0 4px 0 rgba(15,68,89,.3);cursor:pointer;transition:transform .25s;z-index:2}
+.gallery-close:hover{transform:rotate(90deg) scale(1.08)}
+.gallery-bar{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:14px}
+.gallery-nav{width:46px;height:46px;border-radius:50%;background:var(--cream);border:2.5px solid var(--ink);color:var(--ink);font-size:24px;line-height:1;cursor:pointer;box-shadow:0 4px 0 rgba(15,68,89,.22);transition:transform .2s,background .2s}
+.gallery-nav:hover{background:var(--sun);transform:translateY(-2px)}
+.gallery-nav:disabled{opacity:.3;cursor:default;transform:none}
+.gallery-count{font-family:"Baloo 2","Noto Sans SC",sans-serif;font-weight:700;font-size:15px;color:var(--ink2);letter-spacing:.06em}
+.gallery-cap{text-align:center;margin-top:10px;font-size:12px;color:#4C889D;letter-spacing:.03em}
+/* ============ 结尾：谢谢观看 ============ */
+.thanks{position:relative;background:linear-gradient(#EDFAFD,#C4EFF8 60%,#9BE0F1);padding:64px 20px 96px;text-align:center;overflow:hidden}
+.thanks-wave{position:absolute;top:-18px;left:0;width:100%;height:44px}
+.thanks-in{position:relative;max-width:1000px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:clamp(18px,5vw,60px)}
+.thanks-shell{display:grid;place-items:center;width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#FFF6DC,#F3DFA6);border:2.5px solid var(--ink);box-shadow:0 6px 0 rgba(15,68,89,.22);animation:bob 2.6s ease-in-out infinite}
+.thanks-shell svg{width:68px;height:68px}
+.thanks-shell-r{animation:bob 2.6s ease-in-out .8s infinite}
+.thanks-sun{display:inline-block;font-size:26px;animation:sunspin 12s linear infinite}
+@keyframes sunspin{to{transform:rotate(360deg)}}
+.thanks h3{font-size:clamp(34px,6vw,56px);font-weight:900;letter-spacing:-.02em;color:#0B3B4D;margin-top:4px}
+.thanks-en{display:block;font-family:"Baloo 2","Noto Sans SC",sans-serif;font-weight:700;font-size:12px;letter-spacing:.42em;color:#2A7C97;margin-top:6px}
+.thanks-underline{width:min(220px,60vw);margin-top:10px}
+@media (max-width:640px){.thanks-shell{display:none}}
 </style>
 </head>
 <body>
@@ -491,7 +557,7 @@ footer{background:#0F4459;color:#BFE3EE;padding:30px clamp(20px,4vw,32px);font-s
     <span class="k">SUMMER PORTFOLIO · 2026</span>
     <h1>雍齐</h1>
     <div class="sub">
-      <span>产品实习生</span><s></s><span>产品运营</span><s></s><span>广州</span>
+      <span>业务运营</span><s></s><span>商家运营</span><s></s><span>行业策略运营</span><s></s><span>产品</span>
     </div>
     <span class="tip">点一下太阳、海浪、棕榈树 ↓</span>
   </div>
@@ -524,12 +590,30 @@ footer{background:#0F4459;color:#BFE3EE;padding:30px clamp(20px,4vw,32px);font-s
         <span class="ci palm">🌱</span>
         <h4>自媒体账号</h4>
         <span class="desc">冷启动一个月涨粉 4000+，单条最高播放 100 万，接过 2 笔商单。定位、选题、剪辑、发布都是自己来。</span>
+        <button class="shell-btn shell-2" data-gallery="xhs" aria-label="点我看图：小红书账号数据截图"><span class="shell-rays"></span><span class="shell-body"><svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+  <path d="M30 82 C27 52 44 28 60 24 C76 28 93 52 90 82 Z" fill="#FFCE55" stroke="#0F4459" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M60 88 L46 36" stroke="#FFFDF6" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M60 88 L60 30" stroke="#FFFDF6" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M60 88 L74 36" stroke="#FFFDF6" stroke-width="3.5" stroke-linecap="round"/>
+  <rect x="50" y="86" width="20" height="10" rx="4" fill="#FF7A5C" stroke="#0F4459" stroke-width="4"/>
+  <circle cx="40" cy="54" r="3.5" fill="#FF7A5C"/>
+  <circle cx="80" cy="54" r="3.5" fill="#FF7A5C"/>
+  <circle cx="60" cy="42" r="3.5" fill="#FF7A5C"/>
+</svg></span><span class="shell-spark">✦</span><span class="shell-hint">点我看图<b>▼</b></span></button>
         <span class="arrow">2025.12 — 至今</span>
       </div>
       <div class="card">
         <span class="ci sea">📚</span>
         <h4>在线课程管理系统</h4>
         <span class="desc">给师生做的课程工具。需求文档、功能架构、3 版方案迭代，提出 12 项交互优化并落地。</span>
+        <button class="shell-btn shell-3" data-gallery="kecheng" aria-label="点我看图：课程系统界面截图"><span class="shell-rays"></span><span class="shell-body"><svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+  <path d="M60 24 C82 24 96 38 96 60 C96 82 82 96 60 96 C38 96 24 82 24 60 C24 38 38 24 60 24 Z" fill="#3FB0CE" stroke="#0F4459" stroke-width="4"/>
+  <path d="M60 60 C76 42 90 48 89 66" stroke="#FFFDF6" stroke-width="4" stroke-linecap="round"/>
+  <path d="M60 60 C42 42 28 52 29 70" stroke="#FFFDF6" stroke-width="4" stroke-linecap="round"/>
+  <path d="M60 60 C46 78 58 88 74 83" stroke="#FFFDF6" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="60" cy="58" r="7" stroke="#0F4459" stroke-width="4" fill="none"/>
+  <circle cx="44" cy="42" r="5" fill="#FFFDF6" opacity=".9"/>
+</svg></span><span class="shell-spark">✦</span><span class="shell-hint">点我看图<b>▼</b></span></button>
         <span class="arrow">2025.06 — 2026.05</span>
       </div>
       <div class="card" data-open="p-vibe">
@@ -544,7 +628,7 @@ footer{background:#0F4459;color:#BFE3EE;padding:30px clamp(20px,4vw,32px);font-s
       <h4>其他</h4>
       <ul>
         <li><span><b>本科</b>：计算机科学与技术，看得懂系统逻辑，能跟研发把话说清楚。</span></li>
-        <li><span><b>现在</b>：广东海洋大学读研，产品这条路一直没放下。</span></li>
+        <li><span><b>现在</b>：广东海洋大学读研，想找运营、产品方向的实习。</span></li>
         <li><span><b>联系电话</b>：130 0192 2113</span></li>
         <li><span><b>邮箱</b>：yongqi24716@163.com</span></li>
       </ul>
@@ -556,7 +640,31 @@ footer{background:#0F4459;color:#BFE3EE;padding:30px clamp(20px,4vw,32px);font-s
       <span>© 2026 雍齐 · 夏日作品集</span>
       <span>Made with AI · <a href="https://my.feishu.cn/file/OdQzbQCpYooARLxDpLAcwj1sn2f" target="_blank" rel="noopener">下载简历 PDF</a></span>
     </div>
-  </footer>
+  </footer><div class="thanks">
+<svg class="thanks-wave" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0,20 Q75,0 150,20 T300,20 T450,20 T600,20" fill="none" stroke="#3FB0CE" stroke-width="3" stroke-dasharray="6 8" stroke-linecap="round"/></svg>
+<div class="thanks-in">
+<span class="thanks-shell"><svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+  <path d="M40 100 C30 82 30 54 46 38 C60 26 80 28 88 44 C94 56 90 74 78 84 C66 94 50 98 40 100 Z" fill="#FF7A5C" stroke="#0F4459" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M52 44 C64 36 78 40 79 50" stroke="#FFFDF6" stroke-width="4" stroke-linecap="round"/>
+  <path d="M42 62 C54 52 70 52 76 63" stroke="#FFFDF6" stroke-width="4" stroke-linecap="round"/>
+  <path d="M36 78 C48 70 64 68 72 79" stroke="#FFFDF6" stroke-width="4" stroke-linecap="round"/>
+  <path d="M40 100 C50 92 62 92 70 100" fill="#0F4459"/>
+  <ellipse cx="55" cy="97" rx="7" ry="4" fill="#FFCE55"/>
+  <circle cx="67" cy="42" r="4" fill="#FFFDF6" opacity=".85"/>
+</svg></span>
+<div class="thanks-core"><span class="thanks-sun">☀</span><h3>谢谢观看</h3><span class="thanks-en">THANKS FOR WATCHING</span><svg class="thanks-underline" viewBox="0 0 200 12" aria-hidden="true"><path d="M4 8 C50 2 150 2 196 8" fill="none" stroke="#FF7A5C" stroke-width="4" stroke-linecap="round"/></svg></div>
+<span class="thanks-shell thanks-shell-r"><svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+  <path d="M30 82 C27 52 44 28 60 24 C76 28 93 52 90 82 Z" fill="#FFCE55" stroke="#0F4459" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M60 88 L46 36" stroke="#FFFDF6" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M60 88 L60 30" stroke="#FFFDF6" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M60 88 L74 36" stroke="#FFFDF6" stroke-width="3.5" stroke-linecap="round"/>
+  <rect x="50" y="86" width="20" height="10" rx="4" fill="#FF7A5C" stroke="#0F4459" stroke-width="4"/>
+  <circle cx="40" cy="54" r="3.5" fill="#FF7A5C"/>
+  <circle cx="80" cy="54" r="3.5" fill="#FF7A5C"/>
+  <circle cx="60" cy="42" r="3.5" fill="#FF7A5C"/>
+</svg></span>
+</div>
+</div>
 </div>
 
 <!-- ================= 面板：教育背景 ================= -->
@@ -576,7 +684,7 @@ footer{background:#0F4459;color:#BFE3EE;padding:30px clamp(20px,4vw,32px);font-s
       <div class="edu-main">
         <span class="t">广东海洋大学</span>
         <span class="s">渔业发展 · 硕士在读</span>
-        <span class="d">跨专业读研。上课之外的时间，基本都花在产品学习和做项目上。</span>
+        <span class="d">跨专业读研。上课之外的时间，基本都花在运营、产品做项目上。</span>
       </div>
     </div>
     <div class="edu-item">
@@ -588,7 +696,6 @@ footer{background:#0F4459;color:#BFE3EE;padding:30px clamp(20px,4vw,32px);font-s
       </div>
     </div>
     <div class="sh-foot">
-      <span>想了解课程或成绩，可以单独聊。</span>
       <a href="#work" data-open="p-work">看实习经历 →</a>
     </div>
   </div>
@@ -618,6 +725,15 @@ footer{background:#0F4459;color:#BFE3EE;padding:30px clamp(20px,4vw,32px);font-s
         我做的事就是把这些对不上的地方一条一条找出来，写清楚，推着研发改掉。
       </span>
       <div class="tags"><span>需求说明</span><span>问题台账</span><span>测试验收</span><span>上线回归</span><span>双系统对账</span></div>
+    <button class="shell-btn shell-1" data-gallery="app" aria-label="点我看图：碰碰杯 App 主页截图"><span class="shell-rays"></span><span class="shell-body"><svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+  <path d="M40 100 C30 82 30 54 46 38 C60 26 80 28 88 44 C94 56 90 74 78 84 C66 94 50 98 40 100 Z" fill="#FF7A5C" stroke="#0F4459" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M52 44 C64 36 78 40 79 50" stroke="#FFFDF6" stroke-width="4" stroke-linecap="round"/>
+  <path d="M42 62 C54 52 70 52 76 63" stroke="#FFFDF6" stroke-width="4" stroke-linecap="round"/>
+  <path d="M36 78 C48 70 64 68 72 79" stroke="#FFFDF6" stroke-width="4" stroke-linecap="round"/>
+  <path d="M40 100 C50 92 62 92 70 100" fill="#0F4459"/>
+  <ellipse cx="55" cy="97" rx="7" ry="4" fill="#FFCE55"/>
+  <circle cx="67" cy="42" r="4" fill="#FFFDF6" opacity=".85"/>
+</svg></span><span class="shell-spark">✦</span><span class="shell-hint">点我看图<b>▼</b></span></button>
     </div>
 
     <div class="job">
@@ -644,6 +760,14 @@ footer{background:#0F4459;color:#BFE3EE;padding:30px clamp(20px,4vw,32px);font-s
         活动前驻场盯搭建，现场盯节奏，结束后做复盘。
       </span>
       <div class="tags"><span>方案撰写</span><span>甲方对接</span><span>物料迭代</span><span>现场执行</span></div>
+    <button class="shell-btn shell-5" data-gallery="miyu" aria-label="点我看图：线下活动策划案 12 页"><span class="shell-rays"></span><span class="shell-body"><svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+  <path d="M30 94 L90 94 L78 70 L42 70 Z" fill="#2A7C97" stroke="#0F4459" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M42 70 L78 70 L70 48 L50 48 Z" fill="#3FB0CE" stroke="#0F4459" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M50 48 L70 48 L64 30 L56 30 Z" fill="#2A7C97" stroke="#0F4459" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M56 30 L64 30 L62 18 L58 18 Z" fill="#FFCE55" stroke="#0F4459" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M36 82 L84 82" stroke="#FFFDF6" stroke-width="3" stroke-linecap="round"/>
+  <path d="M46 59 L74 59" stroke="#FFFDF6" stroke-width="3" stroke-linecap="round"/>
+</svg></span><span class="shell-spark">✦</span><span class="shell-hint">点我看图<b>▼</b></span></button>
     </div>
 
     <div class="sh-foot">
@@ -696,6 +820,16 @@ footer{background:#0F4459;color:#BFE3EE;padding:30px clamp(20px,4vw,32px);font-s
         <span>用 AI 把想法直接做成能跑的原型</span><span>不写框架，也能上线</span><span>这个页面就是</span>
       </div>
     </div>
+
+    <button class="shell-btn shell-4" data-gallery="jineng" aria-label="点我看图：常用技能 App 截图"><span class="shell-rays"></span><span class="shell-body"><svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+  <path d="M60 24 C80 24 96 40 96 60 C96 80 80 96 60 96 C40 96 24 80 24 60 C24 40 40 24 60 24 Z" fill="#3FA45C" stroke="#0F4459" stroke-width="4"/>
+  <path d="M60 38 L60 82" stroke="#FFFDF6" stroke-width="6" stroke-linecap="round"/>
+  <path d="M53 46 L53 74 M67 46 L67 74" stroke="#0F4459" stroke-width="2.5" stroke-dasharray="3 4" stroke-linecap="round"/>
+  <circle cx="40" cy="46" r="3" fill="#FFFDF6"/>
+  <circle cx="80" cy="50" r="3" fill="#FFFDF6"/>
+  <circle cx="37" cy="70" r="3" fill="#FFFDF6"/>
+  <circle cx="83" cy="74" r="3" fill="#FFFDF6"/>
+</svg></span><span class="shell-spark">✦</span><span class="shell-hint">点我看图<b>▼</b></span></button>
 
     <div class="sh-foot">
       <span>工具都是够用就行，学得快。</span>
@@ -879,5 +1013,77 @@ footer{background:#0F4459;color:#BFE3EE;padding:30px clamp(20px,4vw,32px);font-s
   });
 })();
 </script>
-</body>
+<!-- ================= 截图灯箱 ================= -->
+<div class="gallery" id="galleryBox" aria-hidden="true">
+<div class="gallery-sheet">
+<button class="gallery-close" data-gallery-close aria-label="关闭">✕</button>
+<div class="gallery-stage"><img id="galleryImg" src="" alt="作品截图"></div>
+<div class="gallery-bar">
+<button class="gallery-nav" id="galleryPrev" aria-label="上一张">‹</button>
+<span class="gallery-count" id="galleryCount">1 / 1</span>
+<button class="gallery-nav" id="galleryNext" aria-label="下一张">›</button>
+</div>
+<span class="gallery-cap" id="galleryCap"></span>
+</div>
+</div><script>
+(function(){
+  "use strict";
+  /* ---- 贝壳截图灯箱 ---- */
+  var MIYU_CAPS = [];
+  for(var mi=1; mi<=12; mi++){ MIYU_CAPS.push("线下活动策划案 · 第 " + mi + " 页"); }
+  var G = {
+    app:     {imgs:["assets/gallery/01-app-home.jpg"], caps:["碰碰杯 B2B 酒水订货平台 · App 主页"]},
+    xhs:     {imgs:["assets/gallery/02-xiaohongshu.jpg"], caps:["小红书账号 · 粉丝与播放数据"]},
+    kecheng: {imgs:["assets/gallery/03-course-1.png","assets/gallery/04-course-2.png"], caps:["在线课程管理系统 · 界面 1","在线课程管理系统 · 界面 2"]},
+    jineng:  {imgs:["assets/gallery/05-skill-apps.png"], caps:["我的常用技能 App 一览"]},
+    miyu:    {imgs:["assets/gallery/06-case-01.jpg","assets/gallery/07-case-02.jpg","assets/gallery/08-case-03.jpg","assets/gallery/09-case-04.jpg","assets/gallery/10-case-05.jpg","assets/gallery/11-case-06.png","assets/gallery/12-case-07.png","assets/gallery/13-case-08.png","assets/gallery/14-case-09.jpg","assets/gallery/15-case-10.png","assets/gallery/16-case-11.jpg","assets/gallery/17-case-12.jpg"], caps:MIYU_CAPS}
+  };
+  var box = document.getElementById("galleryBox");
+  var img = document.getElementById("galleryImg");
+  var cnt = document.getElementById("galleryCount");
+  var cap = document.getElementById("galleryCap");
+  var prevBtn = document.getElementById("galleryPrev");
+  var nextBtn = document.getElementById("galleryNext");
+  var cur = null, idx = 0;
+  function show(){
+    img.src = cur.imgs[idx];
+    img.alt = cur.caps[idx];
+    cnt.textContent = (idx+1) + " / " + cur.imgs.length;
+    cap.textContent = cur.caps[idx];
+    prevBtn.disabled = cur.imgs.length <= 1;
+    nextBtn.disabled = cur.imgs.length <= 1;
+  }
+  function openGallery(key){
+    cur = G[key]; idx = 0;
+    if(!cur) return;
+    show();
+    box.classList.add("open");
+    box.setAttribute("aria-hidden","false");
+    document.body.style.overflow = "hidden";
+  }
+  function closeGallery(){
+    box.classList.remove("open");
+    box.setAttribute("aria-hidden","true");
+    document.body.style.overflow = "";
+  }
+  function step(d){
+    if(!cur) return;
+    idx = (idx + d + cur.imgs.length) % cur.imgs.length;
+    show();
+  }
+  document.addEventListener("click", function(e){
+    var b = e.target.closest(".shell-btn[data-gallery]");
+    if(b){ openGallery(b.getAttribute("data-gallery")); return; }
+    if(e.target.closest("[data-gallery-close]") || e.target === box){ closeGallery(); return; }
+    if(e.target.closest("#galleryPrev")){ step(-1); return; }
+    if(e.target.closest("#galleryNext")){ step(1); return; }
+  });
+  document.addEventListener("keydown", function(e){
+    if(!box.classList.contains("open")) return;
+    if(e.key === "Escape"){ closeGallery(); }
+    if(e.key === "ArrowLeft"){ step(-1); }
+    if(e.key === "ArrowRight"){ step(1); }
+  });
+})();
+</script></body>
 </html>
